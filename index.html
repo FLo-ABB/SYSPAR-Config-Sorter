@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSPAR Configuration Sorter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>SYSPAR Configuration File Sorter</h1>
+
+        <!-- Upload and Source Display -->
+        <section class="upload-section">
+            <h2>Step 1: Select File</h2>
+            <div class="upload-controls">
+                <input type="file" id="fileInput" accept=".cfg,.txt" />
+            </div>
+            <div class="source-display">
+                <label for="sourceText">Source File:</label>
+                <textarea id="sourceText" readonly placeholder="Your configuration file will appear here..."></textarea>
+            </div>
+        </section>
+
+        <!-- Configuration Section -->
+        <section class="config-section">
+            <h2>Step 2: Configure Sort Options</h2>
+            <div class="config-tools">
+                <button id="saveConfigBtn" onclick="saveConfiguration()" class="config-btn">💾 Save Config</button>
+                <button id="loadConfigBtn" onclick="triggerConfigFileUpload()" class="config-btn">📂 Load
+                    Config</button>
+                <input type="file" id="configFileInput" accept=".json" style="display: none;" />
+            </div>
+
+            <div id="configContainer" class="config-container">
+                <p style="grid-column: 1 / -1; text-align: center; color: #999;">Upload a file first to see available
+                    sort options</p>
+            </div>
+            <div class="cleanup-options">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="removeBackslashesCheckbox" />
+                    <span>Remove backslashes and carriage returns</span>
+                </label>
+            </div>
+
+            <div class="action-buttons">
+                <button id="sortBtn" onclick="applySorting()" class="primary-btn">Sort Configuration</button>
+                <button id="resetBtn" onclick="resetAll()" class="secondary-btn">Reset</button>
+            </div>
+        </section>
+
+        <!-- Sorted Output -->
+        <section class="output-section">
+            <h2>Step 3: Sorted Output</h2>
+            <div class="output-controls">
+                <button id="downloadBtn" onclick="downloadSorted()" class="download-btn">Download Sorted File</button>
+                <button id="copyBtn" onclick="copySorted()" class="copy-btn">Copy to Clipboard</button>
+            </div>
+            <div class="output-display">
+                <label for="outputText">Sorted File:</label>
+                <textarea id="outputText" placeholder="Sorted configuration will appear here..."></textarea>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
